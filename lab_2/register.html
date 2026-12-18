@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <form class="account-form" action="#" method="post">
+            
+            <div class="form-header">
+                <h1>Create Account</h1>
+            </div>
+
+            <div class="form-content">
+                
+                <div class="row-group">
+                    <div class="field-col">
+                        <label for="firstname" class="field-label">First name *</label>
+                        <input type="text" id="firstname" class="text-control" placeholder="Enter your first name" required />
+                    </div>
+                    <div class="field-col">
+                        <label for="lastname" class="field-label">Last name</label>
+                        <input type="text" id="lastname" class="text-control" placeholder="Enter your last name" />
+                    </div>
+                </div>
+
+                <div class="field-block">
+                    <label for="email" class="field-label">Email *</label>
+                    <input type="email" id="email" class="text-control" placeholder="Enter your email" required />
+                </div>
+
+                <div class="row-group">
+                    <div class="field-col">
+                        <label for="password" class="field-label">Password *</label>
+                        <input type="password" id="password" class="text-control" placeholder="Enter your password" required />
+                    </div>
+                    <div class="field-col">
+                        <label for="confirm-password" class="field-label">Confirm Password *</label>
+                        <input type="password" id="confirm-password" class="text-control" placeholder="Enter your password again" required />
+                    </div>
+                </div>
+
+                <div class="row-group">
+                    <div class="field-col">
+                        <label class="field-label">Gender:</label>
+                        <div class="choice-group">
+                            <label><input type="radio" name="gender" value="male"> Male</label>
+                            <label><input type="radio" name="gender" value="female"> Female</label>
+                        </div>
+                    </div>
+                    <div class="field-col">
+                        <label class="field-label">Hobbies</label>
+                        <div class="choice-group">
+                            <label><input type="checkbox" value="Music"> Music</label>
+                            <label><input type="checkbox" value="Sports"> Sports</label>
+                            <label><input type="checkbox" value="Travel"> Travel</label>
+                            <label><input type="checkbox" value="Movies"> Movies</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row-group">
+                    <div class="field-col">
+                        <label for="source" class="field-label">Source of Income</label>
+                        <select class="text-control" id="source">
+                            <option value="Employed">Employed</option>
+                            <option value="Self-Employed">Self-Employed</option>
+                            <option value="Student">Student</option>
+                            <option value="Unemployed">Unemployed</option>
+                        </select>
+                    </div>
+                    <div class="field-col">
+                        <label for="income" class="field-label">Income</label>
+                        <div class="slider-group">
+                            <input type="range" min="20" max="100" step="5" value="20" id="income" oninput="updateIncomeValue();">
+                            <span id="income-badge">20K</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row-group">
+                    <div class="field-col">
+                        <label for="profile-pic" class="field-label">Upload Profile Picture</label>
+                        <input type="file" id="profile-pic" class="file-control" accept="image/*" />
+                    </div>
+                    <div class="field-col">
+                        <label for="age" class="field-label">Age</label>
+                        <input type="number" id="age" min="18" max="80" value="18" class="text-control" />
+                    </div>
+                </div>
+
+                <div class="field-block">
+                    <label for="bio" class="field-label">Bio</label>
+                    <textarea id="bio" class="text-control" rows="4" placeholder="Write a brief bio..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-footer">
+                <span class="required-note">* required</span>
+                <button type="submit" class="create-btn">Create</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        function updateIncomeValue() {
+            const slider = document.getElementById("income");
+            const badge = document.getElementById("income-badge");
+            badge.textContent = slider.value + "K";
+        }
+    </script>
+
+</body>
+</html>
